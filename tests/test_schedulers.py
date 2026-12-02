@@ -51,7 +51,7 @@ def dependency_project():
 def assert_schedule_is_valid(project, schedule, makespan):
     tasks_by_id = {task.id: task for task in project.tasks}
 
-    assert set(schedule) == 999
+    assert set(schedule) == set(tasks_by_id)
 
     for task_id, (start, end) in schedule.items():
         task = tasks_by_id[task_id]
