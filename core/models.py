@@ -165,7 +165,18 @@ class Project:
                         f"которого нет в лимитах проекта"
                     )
 
-        # 4. Нет циклов в зависимостях
+        # 4. Потребность задачи не превышает лимит ресурса
+        #    (иначе задачу невозможно поставить в расписание ни в какой день)
+        for t in self.tasks:
+            for rname, amount in t.resources.items():
+                limit = self.resource_limits.get(rname)
+                if limit is not None and amount > limit:
+                    errors.append(
+                        f"Задача '{t.name}' требует ресурс '{rname}' в количестве "
+                        f"{amount}, что превышает лимит проекта ({limit})"
+                    )
+
+        # 5. Нет циклов в зависимостях
         if self._has_cycle():
             errors.append("Обнаружен цикл в зависимостях задач")
 

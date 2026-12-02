@@ -34,5 +34,36 @@ Desktop и Web формат, БД с возможностью сохранять
 - Matplotlib— визуализация
 - NumPy — численные расчёты
 - JSON — хранение проектов
+- Flask, PyYAML, jsonschema — Web API по контракту OpenAPI
 
+## Контракт API (OpenAPI)
 
+Граница API проходит между Web-клиентом (браузер: HTML/CSS/JS, Frappe Gantt)
+и Web-сервером на Python. Контракт зафиксирован в файле
+**[`openapi.yaml`](openapi.yaml)** — это единый источник правды для клиента и сервера.
+Desktop-приложение вызывает ядро напрямую и сетевым API не пользуется.
+
+| Метод и адрес | Назначение | История (лаб. 2) |
+|---|---|---|
+| `GET /v1/projects` | список проектов | Story 1 (UC-07) |
+| `POST /v1/projects` | создать проект | Story 1 (UC-03) |
+| `GET /v1/projects/{projectId}` | получить проект | Story 1 (UC-07) |
+| `PUT /v1/projects/{projectId}` | обновить проект | Story 1 (UC-04) |
+| `DELETE /v1/projects/{projectId}` | удалить проект | — (FR-01) |
+| `POST /v1/projects/{projectId}/schedules` | построить расписание | Story 2, Story 4 (UC-09) |
+
+Просмотр документации: открыть `openapi.yaml` в [Swagger Editor](https://editor.swagger.io)
+(File → Import file).
+
+Запуск из корня репозитория:
+
+```bash
+pip install -r requirements.txt
+python -m api.server        # сервер:   http://localhost:8000/v1/projects
+python -m api.mock_server   # заглушка: http://localhost:8001/v1/projects
+pytest                      # юнит-тесты, включая проверку соответствия контракту
+```
+
+Изменения контракта вносятся только через правку `openapi.yaml` (pull request с
+ревью клиентской и серверной сторон); несовместимые изменения — только в новой
+версии API (`/v2`).
