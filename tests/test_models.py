@@ -181,6 +181,26 @@ def test_project_validation_detects_unknown_resource():
     assert any("unknown_resource" in error for error in errors)
 
 
+def test_project_validation_detects_resource_over_limit():
+    project = Project(
+        tasks=[Task(1, "Task A", 2, {"developer": 3})],
+        resource_limits={"developer": 2},
+    )
+
+    errors = project.validate()
+
+    assert any("превышает лимит" in error for error in errors)
+
+
+def test_project_validation_accepts_resource_equal_to_limit():
+    project = Project(
+        tasks=[Task(1, "Task A", 2, {"developer": 2})],
+        resource_limits={"developer": 2},
+    )
+
+    assert project.validate() == []
+
+
 def test_project_validation_detects_dependency_cycle():
     project = Project(
         tasks=[

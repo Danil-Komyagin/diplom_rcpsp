@@ -26,6 +26,12 @@ from .schedulers import (
 # Генетический алгоритм (нужен отдельно, т.к. фабрика его импортирует)
 from .genetic import GeneticScheduler
 
+# Точный метод ветвей и границ
+from .bnb import BranchAndBoundScheduler
+
+# Независимая проверка расписания (FR-05)
+from .validator import validate_schedule, resource_usage_by_day
+
 # Утилиты
 from .utils import (
     save_project_to_json,
@@ -52,6 +58,8 @@ __all__ = [
     # Планировщики
     'create_scheduler', 'SerialScheduler', 'ParallelScheduler', 'BranchAndBoundScheduler',
     'GeneticScheduler', 'PRIORITY_RULES', 'Schedule',
+    # Валидация расписания
+    'validate_schedule', 'resource_usage_by_day',
     # Утилиты
     'save_project_to_json', 'load_project_from_json', 'create_test_project',
     # Отчёты

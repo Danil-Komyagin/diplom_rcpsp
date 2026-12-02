@@ -1,2 +1,7 @@
 matplotlib>=3.5.0
 numpy>=1.21.0
+
+# Web API (лабораторная 7)
+Flask>=2.2
+PyYAML>=6.0
+jsonschema>=4.0
