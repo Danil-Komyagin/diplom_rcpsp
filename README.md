@@ -69,3 +69,7 @@ pip install -r requirements.txt
 # 5. Запускаем
 python main.py
 ```
+
+## Сценарии и спецификации тестов
+
+[Файл](docs/test_documentation_rcpsp.md)
